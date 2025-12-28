@@ -20,9 +20,7 @@ from .services import (
 from .email_utils import send_invoice_email_async
 
 
-# -------------------------------------------------
-# PAGE 1 – BILLING PAGE
-# -------------------------------------------------
+
 def billing_page(request):
     products = Product.objects.all()
     denominations = Denomination.objects.all().order_by("-value")
@@ -36,9 +34,7 @@ def billing_page(request):
 
         purchased_items = []
 
-        # ----------------------------------
-        # Calculate product totals (USING SERVICES)
-        # ----------------------------------
+      
         for product in products:
             qty = request.POST.get(f"qty_{product.id}")
 
@@ -60,15 +56,11 @@ def billing_page(request):
                     "total_price": total,
                 })
 
-        # ----------------------------------
-        # Bill totals
-        # ----------------------------------
+ 
         total_without_tax, total_tax, net_price = calculate_bill_totals(purchased_items)
         balance_amount = calculate_balance_amount(paid_amount, net_price)
 
-        # ----------------------------------
-        # Save to DB (atomic)
-        # ----------------------------------
+      
         with transaction.atomic():
             purchase = Purchase.objects.create(
                 customer=customer,
@@ -95,9 +87,7 @@ def billing_page(request):
                 product.available_stock -= item["quantity"]
                 product.save()
 
-            # ----------------------------------
-            # Balance denomination calculation
-            # ----------------------------------
+      
             denom_results = calculate_balance_denominations(balance_amount)
 
             for d in denom_results:
@@ -111,9 +101,7 @@ def billing_page(request):
                 denom_obj.available_count -= d["count"]
                 denom_obj.save()
 
-        # ----------------------------------
-        # Send invoice email (ASYNC)
-        # ----------------------------------
+       
         email_message = f"""
 Invoice Summary
 
@@ -143,9 +131,7 @@ Thank you for your purchase!
     )
 
 
-# -------------------------------------------------
-# PAGE 2 – BILL RESULT
-# -------------------------------------------------
+
 def bill_result(request, purchase_id):
     purchase = get_object_or_404(Purchase, id=purchase_id)
 
@@ -160,17 +146,12 @@ def bill_result(request, purchase_id):
     )
 
 
-# -------------------------------------------------
-# CUSTOMER LIST
-# -------------------------------------------------
 def customer_list(request):
     customers = Customer.objects.all()
     return render(request, "billing/customer_list.html", {"customers": customers})
 
 
-# -------------------------------------------------
-# CUSTOMER PURCHASE HISTORY
-# -------------------------------------------------
+
 def customer_purchases(request, customer_id):
     customer = get_object_or_404(Customer, id=customer_id)
     purchases = customer.purchases.all().order_by("-created_at")
@@ -185,9 +166,7 @@ def customer_purchases(request, customer_id):
     )
 
 
-# -------------------------------------------------
-# PURCHASE ITEMS
-# -------------------------------------------------
+
 def purchase_items(request, purchase_id):
     purchase = get_object_or_404(Purchase, id=purchase_id)
 
