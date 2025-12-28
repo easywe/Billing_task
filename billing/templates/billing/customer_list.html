@@ -1,0 +1,12 @@
+<h2>Customers</h2>
+
+<ul>
+{% for c in customers %}
+    <li>
+        {{ c.email }} –
+        <a href="{% url 'billing:customer_purchases' c.id %}">
+            View Purchases
+        </a>
+    </li>
+{% endfor %}
+</ul>

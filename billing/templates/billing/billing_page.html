@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+</head>
+<body>
+
+<h2>Billing Page</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <fieldset>
+        <legend>Customer Details</legend>
+        <label>Email:</label>
+        <input type="email" name="customer_email" required>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Products Purchased</legend>
+
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Unit Price</th>
+                <th>Tax %</th>
+                <th>Quantity</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.unit_price }}</td>
+                <td>{{ product.tax_percentage }}</td>
+                <td>
+                    <input type="number"
+                           name="qty_{{ product.id }}"
+                           min="0"
+                           value="0">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Available Denominations (Shop)</legend>
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Denomination</th>
+                <th>Available Count</th>
+            </tr>
+            {% for d in denominations %}
+            <tr>
+                <td>{{ d.value }}</td>
+                <td>{{ d.available_count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Payment</legend>
+        <label>Paid Amount:</label>
+        <input type="number" name="paid_amount" required>
+    </fieldset>
+
+    <br>
+
+    <button type="submit">Generate Bill</button>
+
+</form>
+
+</body>
+</html>

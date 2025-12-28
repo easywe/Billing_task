@@ -1,0 +1,9 @@
+<h2>Items for Invoice {{ purchase.id }}</h2>
+
+<ul>
+{% for item in items %}
+    <li>
+        {{ item.product.name }} – Qty {{ item.quantity }}
+    </li>
+{% endfor %}
+</ul>

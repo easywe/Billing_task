@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill Result</title>
+</head>
+<body>
+
+<h2>Invoice</h2>
+
+<p><b>Customer:</b> {{ purchase.customer.email }}</p>
+<p><b>Date:</b> {{ purchase.created_at }}</p>
+
+<hr>
+
+<h3>Purchased Items</h3>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Unit Price</th>
+        <th>Price</th>
+        <th>Tax</th>
+        <th>Total</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unit_price }}</td>
+        <td>{{ item.purchase_price }}</td>
+        <td>{{ item.tax_amount }}</td>
+        <td>{{ item.total_price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<h3>Bill Summary</h3>
+<p>Total (Without Tax): {{ purchase.total_price_without_tax }}</p>
+<p>Total Tax: {{ purchase.total_tax_amount }}</p>
+<p><b>Net Amount:</b> {{ purchase.net_price }}</p>
+<p>Paid Amount: {{ purchase.paid_amount }}</p>
+<p><b>Balance Amount:</b> {{ purchase.balance_amount }}</p>
+
+<hr>
+
+<h3>Balance Denominations</h3>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Denomination</th>
+        <th>Count</th>
+    </tr>
+    {% for d in balance_denoms %}
+    <tr>
+        <td>{{ d.denomination_value }}</td>
+        <td>{{ d.count }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No balance to return</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="{% url 'billing:billing_page' %}">Create New Bill</a>
+
+</body>
+</html>

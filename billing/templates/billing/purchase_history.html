@@ -1,0 +1,12 @@
+<h2>Purchases - {{ customer.email }}</h2>
+
+<ul>
+{% for p in purchases %}
+    <li>
+        Invoice {{ p.id }} –
+        <a href="{% url 'billing:purchase_items' p.id %}">
+            View Items
+        </a>
+    </li>
+{% endfor %}
+</ul>
